@@ -3,10 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function(){try{var q=new URLSearchParams(location.search).get('lang');if(q==='nb'||q==='en')localStorage.setItem('lang',q);var c=localStorage.getItem('lang');if(c==='nb'||q==='nb')return;if(/bot|crawl|spider|slurp|preview/i.test(navigator.userAgent))return;var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];var no=ls.some(function(l){return /^(nb|nn|no)(-|$)/i.test(l)});if(c==='en'||!no)location.replace('/en'+location.hash);}catch(e){}})();
+</script>
 <title>OurFamy – hele familien, én oversikt</title>
 <meta name="description" content="OurFamy samler kalender, middager, handlelister, oppgaver og chat for hele familien på ett sted. Ingen reklame, data lagret i EU.">
+<link rel="canonical" href="https://ourfamy.com/">
+<link rel="alternate" hreflang="nb" href="https://ourfamy.com/">
+<link rel="alternate" hreflang="en" href="https://ourfamy.com/en">
+<link rel="alternate" hreflang="x-default" href="https://ourfamy.com/en">
 <meta property="og:title" content="OurFamy – hele familien, én oversikt">
-<meta property="og:description" content="Kalender, middager, handlelister, oppgaver og chat for hele familien – på ett sted.">
+<meta property="og:description" content="OurFamy samler kalender, middager, handlelister, oppgaver og chat for hele familien på ett sted. Ingen reklame, data lagret i EU.">
 <meta property="og:url" content="https://ourfamy.com/">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#FBFAF7">
@@ -42,6 +49,7 @@ html{scroll-behavior:smooth}
       <a href="#funksjoner" style="text-decoration: none; color: #4A443D">Funksjoner</a>
       <a href="#pluss" style="text-decoration: none; color: #4A443D">Pluss</a>
       <a href="/personvern" style="text-decoration: none; color: #4A443D">Personvern</a>
+      <a href="/en" lang="en" onclick="try{localStorage.setItem('lang','en')}catch(e){}" style="text-decoration: none; color: #4A443D">English</a>
       <a href="#last-ned" style="text-decoration: none; color: #FBFAF7; background: #1E1A16; padding: 11px 18px; border-radius: 999px">Last ned</a>
     </nav>
   </header>
@@ -491,7 +499,7 @@ html{scroll-behavior:smooth}
         </div>
         <div style="border-radius: 28px; padding: 32px; background: #1E1A16; color: #FBFAF7; display: flex; flex-direction: column; gap: 18px">
           <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px"><div style="font-size: 22px; font-weight: 800">OurFamy Pluss</div><div style="background: #F4BF3F; color: #1E1A16; font-size: 13px; font-weight: 800; padding: 6px 12px; border-radius: 999px">Hele familien</div></div>
-          <div style="display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap"><span style="font-size: 44px; font-weight: 800; letter-spacing: -1px">69 kr</span><span style="font-size: 16px; color: #CFC7BB">per måned · eller 599 kr per år</span></div>
+          <div style="display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap"><span style="font-size: 44px; font-weight: 800; letter-spacing: -1px">89 kr</span><span style="font-size: 16px; color: #CFC7BB">per måned · eller 599 kr per år</span></div>
           <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.45; color: #E4DED4">
             <li>Alt i gratisversjonen</li>
             <li>Kjøring og henting</li>
