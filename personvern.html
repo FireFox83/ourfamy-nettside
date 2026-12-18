@@ -27,7 +27,7 @@
 <main>
 
 <h1>Personvernerklæring for OurFamy</h1>
-<p class="meta">Sist oppdatert: 16. desember 2026<br><a class="lang" href="#english">English version below ↓</a></p>
+<p class="meta">Sist oppdatert: 18. desember 2026<br><a class="lang" href="#english">English version below ↓</a></p>
 
 <div class="box">
 <p><strong>Kort fortalt:</strong> OurFamy lagrer det familien din legger inn, slik at dere kan dele kalender, lister, middager, bilder og chat. Vi selger ikke data, viser ikke reklame og sporer deg ikke på tvers av apper. Det du legger inn, ser bare de i familien din (og de dere selv velger å dele med). Du kan slette kontoen din i appen når som helst.</p>
@@ -42,13 +42,15 @@ Du kan også bruke «Kontakt oss» i appen (Innstillinger → Om OurFamy).</p>
 <table>
 <tr><th>Opplysninger</th><th>Hva og hvorfor</th></tr>
 <tr><td>Konto</td><td>E-postadresse og, hvis du bruker det, passord (lagres kryptert, aldri i klartekst). Brukes til innlogging. Innloggingskoder sendes på e-post.</td></tr>
+<tr><td>Logg inn med Apple</td><td>Bruker du «Logg inn med Apple» (iPhone), får vi en anonym bruker-ID fra Apple og e-postadressen du velger å dele (eventuelt en skjult videresendingsadresse fra Apple), og navnet ditt første gang hvis du deler det. Vi lagrer også et token fra Apple, slik at vi kan trekke tilbake tilgangen når du sletter kontoen.</td></tr>
+<tr><td>Logg inn med Google</td><td>Bruker du «Logg inn med Google» (Android), får vi et ID-token fra Google med Google-kontoens bruker-ID, e-postadresse og navn. Vi får ikke passordet ditt og ikke tilgang til annet i Google-kontoen din.</td></tr>
 <tr><td>Profil</td><td>Navn, farge, rolle i familien og det du selv fyller inn, for eksempel bursdag. Vises for familien din.</td></tr>
-<tr><td>Familiens innhold</td><td>Kalender, kjøring, oppgaver, handlelister, middagsplan, oppskrifter, merkedager, ønskelister, bilder i albumet og chatmeldinger. Lagres for at familien skal kunne dele dem.</td></tr>
+<tr><td>Familiens innhold</td><td>Kalender, kjøring, oppgaver, handlelister, middagsplan, oppskrifter, merkedager, ønskelister, bilder i albumet og chatmeldinger. Lagres for at familien skal kunne dele dem. Bildene i albumet og chatten telles sammen: uten OurFamy Pluss er det plass til 500 bilder og 250 MB per familie, med Pluss 10 000 bilder og 5 GB.</td></tr>
 <tr><td>Barn uten egen konto</td><td>En voksen kan legge til et barn med navn, farge og eventuelt bursdag. Barnet har ingen konto, og det er den voksne som legger inn opplysningene.</td></tr>
 <tr><td>Innstillinger</td><td>Språk, land, varslingsvalg og hvilke deler av forsiden du vil se.</td></tr>
 <tr><td>Push-varsler</td><td>En teknisk adresse til telefonen din (push-token) og telefonens språk, så vi kan sende varsler. Vi logger at et varsel ble sendt i 30 dager for å kunne rette feil.</td></tr>
 <tr><td>Bruksstatistikk</td><td>Hvilke skjermer i appen som åpnes, og når, knyttet til familien. Ikke hva du skriver. Brukes til å forbedre appen. Slettes etter 400 dager.</td></tr>
-<tr><td>Kjøp</td><td>Hvis du kjøper OurFamy Pluss: hvilket abonnement, når det fornyes eller utløper, og hvilken familie det gjelder. Vi ser aldri kortnummer eller betalingsopplysninger – betalingen skjer hos Apple.</td></tr>
+<tr><td>Kjøp</td><td>Hvis du kjøper OurFamy Pluss: hvilket abonnement, når det fornyes eller utløper, og hvilken familie det gjelder. Vi ser aldri kortnummer eller betalingsopplysninger – betalingen skjer hos Apple (iPhone) eller Google Play (Android).</td></tr>
 <tr><td>Smarte forslag (KI)</td><td>Hvor mange forespørsler og hva de har kostet, per familie og måned. Selve forespørselen lagres ikke hos oss utover feilsøking i kort tid.</td></tr>
 <tr><td>Meldinger til oss</td><td>Det du sender via «Kontakt oss».</td></tr>
 </table>
@@ -70,8 +72,9 @@ Du kan også bruke «Kontakt oss» i appen (Innstillinger → Om OurFamy).</p>
 <tr><th>Leverandør</th><th>Oppgave</th><th>Hvor</th></tr>
 <tr><td>Supabase</td><td>Database, innlogging og lagring av bilder</td><td>EU (Irland)</td></tr>
 <tr><td>Resend</td><td>Sender e-post med innloggingskode</td><td>EU (Irland)</td></tr>
-<tr><td>Expo og Apple</td><td>Leverer push-varsler til telefonen</td><td>USA</td></tr>
-<tr><td>Apple</td><td>Betaling for OurFamy Pluss</td><td>Apple (egne vilkår)</td></tr>
+<tr><td>Expo, Apple og Google</td><td>Leverer push-varsler til telefonen (Google Firebase på Android)</td><td>USA</td></tr>
+<tr><td>Apple og Google</td><td>Innlogging, bare hvis du velger «Logg inn med Apple» eller «Logg inn med Google»</td><td>USA (egne vilkår)</td></tr>
+<tr><td>Apple og Google</td><td>Betaling for OurFamy Pluss (App Store på iPhone, Google Play på Android)</td><td>Apple og Google (egne vilkår)</td></tr>
 <tr><td>RevenueCat</td><td>Holder styr på abonnementet ditt (bruker-ID og kjøpsstatus, aldri kortopplysninger)</td><td>USA</td></tr>
 <tr><td>Anthropic</td><td>Smarte forslag: middagsforslag og produktsøk. Får det du skriver i forespørselen, antall personer og navn på familiens egne oppskrifter når det er relevant – ikke navn eller e-post</td><td>USA</td></tr>
 <tr><td>Oda</td><td>Bare hvis du selv kobler til Oda: oppskrifter og handlekurv hos Oda. Tilgangen lagres kryptert hos oss, og du kan koble fra når som helst</td><td>Norge</td></tr>
@@ -88,12 +91,13 @@ Du kan også bruke «Kontakt oss» i appen (Innstillinger → Om OurFamy).</p>
 <h2>6. Hvor lenge vi lagrer</h2>
 <ul>
 <li>Konto og innhold: til du sletter det eller kontoen.</li>
+<li>Familier som ikke er i bruk: har ingen i familien åpnet appen på 12 måneder, slettes familien med innholdet. Administratorene får e-post 14 dager før, 3 dager før og samme dag, og kan laste ned bildene først. Åpner noen appen før det, stoppes slettingen. Familier med aktiv OurFamy Pluss slettes aldri på grunn av inaktivitet. Kontoer slettes bare hvis personen ikke er med i en annen familie.</li>
 <li>Push-logg: 30 dager. Bruksstatistikk og logg over kjøpshendelser: 400 dager.</li>
 <li>Slettede opplysninger kan ligge i sikkerhetskopier hos Supabase en kort periode før de forsvinner.</li>
 </ul>
 
 <h2>7. Slette konto</h2>
-<p>Gå til <strong>Min profil → «Slett kontoen min»</strong> i appen. Da slettes kontoen, profilen og det du har lagt inn. Har du et abonnement, må du i tillegg si det opp i App Store (Innstillinger → ditt navn → Abonnementer), ellers fortsetter Apple å trekke betaling. Vil du at vi skal slette alt for hele familien, kan den som eier familien kontakte oss.</p>
+<p>Gå til <strong>Min profil → «Slett kontoen min»</strong> i appen. Da slettes kontoen, profilen og det du har lagt inn. Har du et abonnement, må du i tillegg si det opp i App Store (Innstillinger → ditt navn → Abonnementer), ellers fortsetter Apple å trekke betaling. På Android sier du opp i Google Play (Profil → Betalinger og abonnementer). Logget du inn med Apple, trekker vi tilbake tilgangen hos Apple når kontoen slettes. Logget du inn med Google, kan du i tillegg fjerne OurFamy fra Google-kontoen din på <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>. Vil du at vi skal slette alt for hele familien, kan den som eier familien kontakte oss.</p>
 
 <h2>8. Barn</h2>
 <p>Du må være minst 13 år for å lage egen konto. Barn under 13 år kan legges til av en voksen i familien, uten egen konto. Vi viser ikke reklame til barn, og barn blir ikke oppfordret til å kjøpe noe.</p>
@@ -111,7 +115,7 @@ Du kan også bruke «Kontakt oss» i appen (Innstillinger → Om OurFamy).</p>
 <!-- ========================= ENGLISH ========================= -->
 
 <h1 id="english" style="margin-top:60px">Privacy Policy for OurFamy</h1>
-<p class="meta">Last updated: 16 December 2026</p>
+<p class="meta">Last updated: 18 December 2026</p>
 
 <div class="box">
 <p><strong>In short:</strong> OurFamy stores what your family adds so you can share a calendar, lists, meals, photos and chat. We don't sell data, show ads or track you across apps. What you add is visible only to your family (and anyone you choose to share with). You can delete your account in the app at any time.</p>
@@ -126,13 +130,15 @@ You can also use “Contact us” in the app (Settings → About OurFamy).</p>
 <table>
 <tr><th>Data</th><th>What and why</th></tr>
 <tr><td>Account</td><td>Email address and, if you use one, a password (stored encrypted, never in plain text). Used to sign in. Sign-in codes are sent by email.</td></tr>
+<tr><td>Sign in with Apple</td><td>If you use “Sign in with Apple” (iPhone), we receive an anonymous user ID from Apple and the email address you choose to share (possibly a hidden relay address from Apple), and your name the first time if you share it. We also store a token from Apple so we can revoke access when you delete your account.</td></tr>
+<tr><td>Sign in with Google</td><td>If you use “Sign in with Google” (Android), we receive an ID token from Google with your Google account’s user ID, email address and name. We never get your password or access to anything else in your Google account.</td></tr>
 <tr><td>Profile</td><td>Name, colour, role in the family and anything you add yourself, such as a birthday. Shown to your family.</td></tr>
-<tr><td>Family content</td><td>Calendar, rides, tasks, shopping lists, meal plan, recipes, special days, wishlists, album photos and chat messages. Stored so your family can share them.</td></tr>
+<tr><td>Family content</td><td>Calendar, rides, tasks, shopping lists, meal plan, recipes, special days, wishlists, album photos and chat messages. Stored so your family can share them. Photos in the album and chat count together: without OurFamy Plus there is room for 500 photos and 250 MB per family, with Plus 10,000 photos and 5 GB.</td></tr>
 <tr><td>Children without an account</td><td>An adult can add a child with a name, colour and optionally a birthday. The child has no account; the adult enters the information.</td></tr>
 <tr><td>Settings</td><td>Language, country, notification choices and which parts of the home screen you want to see.</td></tr>
 <tr><td>Push notifications</td><td>A technical address for your phone (push token) and the phone's language, so we can send notifications. We log that a notification was sent for 30 days to fix errors.</td></tr>
 <tr><td>Usage statistics</td><td>Which screens are opened and when, linked to the family. Not what you write. Used to improve the app. Deleted after 400 days.</td></tr>
-<tr><td>Purchases</td><td>If you buy OurFamy Plus: which subscription, when it renews or expires, and which family it covers. We never see card numbers or payment details – payment happens with Apple.</td></tr>
+<tr><td>Purchases</td><td>If you buy OurFamy Plus: which subscription, when it renews or expires, and which family it covers. We never see card numbers or payment details – payment happens with Apple (iPhone) or Google Play (Android).</td></tr>
 <tr><td>Smart suggestions (AI)</td><td>How many requests were made and what they cost, per family and month. The request itself is not kept by us beyond short-term troubleshooting.</td></tr>
 <tr><td>Messages to us</td><td>What you send via “Contact us”.</td></tr>
 </table>
@@ -153,7 +159,8 @@ You can also use “Contact us” in the app (Settings → About OurFamy).</p>
 <tr><th>Provider</th><th>Purpose</th><th>Where</th></tr>
 <tr><td>Supabase</td><td>Database, sign-in and photo storage</td><td>EU (Ireland)</td></tr>
 <tr><td>Resend</td><td>Sends sign-in code emails</td><td>EU (Ireland)</td></tr>
-<tr><td>Expo and Apple</td><td>Deliver push notifications</td><td>USA</td></tr>
+<tr><td>Expo, Apple and Google</td><td>Deliver push notifications (Google Firebase on Android)</td><td>USA</td></tr>
+<tr><td>Apple and Google</td><td>Sign-in, only if you choose “Sign in with Apple” or “Sign in with Google”</td><td>USA (own terms)</td></tr>
 <tr><td>Apple</td><td>Payment for OurFamy Plus</td><td>Apple (own terms)</td></tr>
 <tr><td>RevenueCat</td><td>Keeps track of your subscription (user ID and purchase status, never card details)</td><td>USA</td></tr>
 <tr><td>Anthropic</td><td>Smart suggestions: dinner ideas and product search. Receives what you type in the request, number of people and names of your family's own recipes when relevant – not your name or email</td><td>USA</td></tr>
@@ -171,12 +178,13 @@ You can also use “Contact us” in the app (Settings → About OurFamy).</p>
 <h2>6. How long we keep data</h2>
 <ul>
 <li>Account and content: until you delete it or your account.</li>
+<li>Families that are not in use: if nobody in the family has opened the app for 12 months, the family and its content are deleted. Administrators get an email 14 days before, 3 days before and on the day, and can download the photos first. If anyone opens the app before then, the deletion is cancelled. Families with active OurFamy Plus are never deleted for inactivity. Accounts are only deleted if the person is not a member of another family.</li>
 <li>Push log: 30 days. Usage statistics and the purchase event log: 400 days.</li>
 <li>Deleted data may remain in Supabase backups for a short period.</li>
 </ul>
 
 <h2>7. Deleting your account</h2>
-<p>Go to <strong>My profile → “Delete my account”</strong> in the app. This deletes your account, profile and what you have added. If you have a subscription, also cancel it in the App Store (Settings → your name → Subscriptions), otherwise Apple keeps charging. To delete everything for the whole family, the family owner can contact us.</p>
+<p>Go to <strong>My profile → “Delete my account”</strong> in the app. This deletes your account, profile and what you have added. If you have a subscription, also cancel it in the App Store (Settings → your name → Subscriptions), otherwise Apple keeps charging. On Android, cancel in Google Play (Profile → Payments &amp; subscriptions). If you signed in with Apple, we revoke the access at Apple when the account is deleted. If you signed in with Google, you can also remove OurFamy from your Google account at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>. To delete everything for the whole family, the family owner can contact us.</p>
 
 <h2>8. Children</h2>
 <p>You must be at least 13 to create your own account. Children under 13 can be added by an adult in the family, without an account. We show no ads to children, and children are not encouraged to buy anything.</p>
