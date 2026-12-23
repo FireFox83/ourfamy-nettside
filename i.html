@@ -7,7 +7,7 @@
      Dataene kommer fra link_view, link_answer og link_claim (supabase/lenke/01-lenke.sql). Alt fra serveren settes inn som ren tekst. -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self'; img-src https: data:; connect-src https://wvnvtecievgxxyghsibr.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' https: data:; connect-src https://wvnvtecievgxxyghsibr.supabase.co; base-uri 'none'; form-action 'none'">
 <title>OurFamy</title>
 <meta property="og:title" content="Noen har delt noe med deg">
 <meta property="og:description" content="Åpne lenken for å se det. Du trenger ingen app.">
@@ -60,8 +60,11 @@ button,.btn{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .mine{flex:1;display:flex;align-items:center;gap:7px;color:var(--gr);font-weight:800;font-size:16px}
 .acts{display:flex;align-items:center;gap:10px}
 footer{display:flex;flex-direction:column;gap:10px;padding-top:18px;border-top:1px solid var(--bd)}
-footer .made{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:700}
-footer nav{display:flex;gap:22px} footer a,footer button{min-height:44px;display:flex;align-items:center;font-size:15px;font-weight:700;color:var(--tx);text-decoration:underline;background:none;border:0;padding:0}
+footer{gap:16px}
+.app{border-radius:22px;background:var(--s2);padding:18px;display:flex;flex-direction:column;gap:14px}
+.app .made{display:flex;align-items:center;gap:13px} .app .made b,.app .made .sm{display:block} .app .made b{font-weight:800;line-height:1.35} .app .soon{font-size:16px;font-weight:700}
+.stores{display:flex;flex-wrap:wrap;gap:12px} .stores a{display:block;text-decoration:none;border-radius:8px} .stores img{display:block;height:46px;width:auto} @media (max-width:374px){.stores img{height:40px}}
+footer nav{display:flex;gap:22px} footer nav a,footer nav button,footer .more{min-height:44px;display:flex;align-items:center;font-size:15px;font-weight:700;color:var(--tx);text-decoration:underline;background:none;border:0;padding:0}
 :focus-visible{outline:3px solid var(--bl);outline-offset:2px}
 .wait{margin:80px auto;width:34px;height:34px;border-radius:50%;border:4px solid var(--bd);border-top-color:var(--gr);animation:r .9s linear infinite}
 @keyframes r{to{transform:rotate(1turn)}}
@@ -103,7 +106,8 @@ footer nav{display:flex;gap:22px} footer a,footer button{min-height:44px;display
     'Vis hva som er ledig': 'Show what is free', 'Ønsker mest': 'Most wanted', 'Jeg kjøper den': "I'm buying it", 'Til butikken': 'To the shop', 'Du kjøper denne': 'You are buying this', 'Angre': 'Undo', 'Noen andre kjøper denne': 'Someone else is buying this',
     'Overraskelsen er trygg': 'The surprise is safe', 'Ingen ser hvem som kjøper hva. Ombestemmer du deg, trykker du «Angre» på denne telefonen.': 'No one sees who is buying what. If you change your mind, press “Undo” on this phone.',
     'Lenken stenger {a}.': 'The link closes {a}.', 'Lista er tom ennå.': 'The list is still empty.', 'Noen andre var raskere. Lista er oppdatert.': 'Someone else was faster. The list is updated.', 'Ønsket er tatt bort fra lista.': 'The wish was removed from the list.',
-    'Et ønske du skulle kjøpe, er tatt bort': 'A wish you were buying was removed', 'Greit': 'OK', 'Laget med OurFamy': 'Made with OurFamy', 'Personvern': 'Privacy', 'Laster': 'Loading'
+    'Et ønske du skulle kjøpe, er tatt bort': 'A wish you were buying was removed', 'Greit': 'OK', 'Laget med OurFamy': 'Made with OurFamy', 'Kalender, lister og beskjeder for hele familien.': 'Calendar, lists and messages for the whole family.', 'Kommer snart til iPhone og Android': 'Coming soon to iPhone and Android', 'Les om appen på ourfamy.com': 'Read about the app on ourfamy.com',
+    'Last ned fra App Store': 'Download on the App Store', 'Tilgjengelig på Google Play': 'Get it on Google Play', 'Du trenger ikke appen for å svare.': "You don't need the app to answer.", 'Du trenger ikke appen for å bruke lista.': "You don't need the app to use the list.", 'Personvern': 'Privacy', 'Laster': 'Loading'
   };
   function t(s, v) { s = (lang === 'en' && EN[s]) || s; return v ? s.replace(/\{(\w+)\}/g, function (_, k) { return v[k]; }) : s; }
 
@@ -122,8 +126,8 @@ footer nav{display:flex;gap:22px} footer a,footer button{min-height:44px;display
   function svg(vb, size) { var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', vb); s.setAttribute('width', size); s.setAttribute('height', size); s.setAttribute('aria-hidden', 'true'); return s; }
   function path(s, d, a) { var p = document.createElementNS('http://www.w3.org/2000/svg', 'path'), k; p.setAttribute('d', d); for (k in a) p.setAttribute(k, a[k]); s.append(p); return s; }
   function icon(k, size, w) { return path(svg('0 0 24 24', size || 22), ICONS[k], { fill: 'none', stroke: 'currentColor', 'stroke-width': w || 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }); }
-  function logo() {
-    var s = svg('0 0 1024 1024', 28), y = { fill: 'none', stroke: '#F4BF3F', 'stroke-width': 64, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' };
+  function logo(size) {
+    var s = svg('0 0 1024 1024', size), y = { fill: 'none', stroke: '#F4BF3F', 'stroke-width': 64, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' };
     path(s, 'M230 0h564a230 230 0 0 1 230 230v564a230 230 0 0 1-230 230H230A230 230 0 0 1 0 794V230A230 230 0 0 1 230 0z', { fill: '#1E1A16' });
     path(s, 'M302 452 L302 752 Q302 806 356 806 L668 806 Q722 806 722 752 L722 452M226 512 L512 262 L798 512', y);
     return path(s, 'M512 700 C 392 616 368 562 390 522 C 412 482 474 478 512 526 C 550 478 612 482 634 522 C 656 562 632 616 512 700 Z', { fill: '#F8F5EE' });
@@ -182,12 +186,24 @@ footer nav{display:flex;gap:22px} footer a,footer button{min-height:44px;display
     return t(x || 'Det gikk ikke. Prøv igjen.', { a: sender || '' });
   }
 
+  // ---------- Appen ----------
+  // Sett til true når appen er godkjent i BEGGE butikkene. Til da vises «Kommer snart», så ingen havner på en feilside.
+  var IN_STORES = false;
+  function badge(file, name, url) { return h('a', { href: url, target: '_blank', rel: 'noopener noreferrer' }, h('img', { src: '/merker/' + file + (lang === 'en' ? '-en' : '-no') + '.svg', alt: name })); }
+  function aboutApp() {
+    return h('section', { class: 'app' },
+      h('div', { class: 'made' }, logo(48), h('span', {}, h('b', {}, t('Laget med OurFamy')), h('span', { class: 'mu sm' }, t('Kalender, lister og beskjeder for hele familien.')))),
+      IN_STORES ? h('div', { class: 'stores' }, badge('appstore', t('Last ned fra App Store'), 'https://apps.apple.com/app/id6846900641'), badge('googleplay', t('Tilgjengelig på Google Play'), 'https://play.google.com/store/apps/details?id=no.minfam.app'))
+        : h('div', {}, h('p', { class: 'soon' }, t('Kommer snart til iPhone og Android')), h('a', { class: 'more', href: lang === 'en' ? '/en' : '/' }, t('Les om appen på ourfamy.com'))),
+      view && view.state === 'open' ? h('p', { class: 'mu sm' }, view.kind === 'wishlist' ? t('Du trenger ikke appen for å bruke lista.') : t('Du trenger ikke appen for å svare.')) : null);
+  }
+
   // ---------- Sidene ----------
   var token, view, form, editing, busy, message, reveal, round = 0;
   function show(parts, note, focus) {
     app.replaceChildren.apply(app, parts.filter(Boolean).concat(h('footer', {},
       note ? h('p', { class: 'mu sm' }, note) : null,
-      h('div', { class: 'made' }, logo(), t('Laget med OurFamy')),
+      aboutApp(),
       h('nav', {}, h('a', { href: '/personvern' }, t('Personvern')), h('button', { type: 'button', lang: lang === 'en' ? 'nb' : 'en', on: function () { lang = lang === 'en' ? 'nb' : 'en'; store.set('lang', lang); render(); } }, lang === 'en' ? 'Norsk' : 'English')))));
     document.documentElement.lang = lang;
     if (focus) { scrollTo(0, 0); var one = app.querySelector('h1'); if (one) one.focus({ preventScroll: true }); }
