@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Invitasjoner og ønskelister som er delt med lenke (ourfamy.com/i#<kode>). Koden står etter #, så den sendes aldri til serveren som viser siden.
+     Dataene kommer fra link_view, link_answer og link_claim (supabase/lenke/01-lenke.sql). Alt fra serveren settes inn som ren tekst. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self'; img-src https: data:; connect-src https://wvnvtecievgxxyghsibr.supabase.co; base-uri 'none'; form-action 'none'">
+<title>OurFamy</title>
+<meta property="og:title" content="Noen har delt noe med deg">
+<meta property="og:description" content="Åpne lenken for å se det. Du trenger ingen app.">
+<meta property="og:site_name" content="OurFamy">
+<meta name="theme-color" content="#FBFAF7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#181611" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Crect width='1024' height='1024' rx='230' fill='%231E1A16'/%3E%3Cpath d='M302 452 L302 752 Q302 806 356 806 L668 806 Q722 806 722 752 L722 452' fill='none' stroke='%23F4BF3F' stroke-width='64' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M226 512 L512 262 L798 512' fill='none' stroke='%23F4BF3F' stroke-width='64' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M512 700 C 392 616 368 562 390 522 C 412 482 474 478 512 526 C 550 478 612 482 634 522 C 656 562 632 616 512 700 Z' fill='%23F8F5EE'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:'Plus Jakarta Sans';font-weight:200 800;font-display:swap;src:url(/skrift/plus-jakarta-sans.woff2) format('woff2')}
+:root{color-scheme:light dark;--bg:#FBFAF7;--sf:#FFFFFF;--s2:#F2EEE8;--bd:#EEEAE3;--ln:#D3CBBF;--tx:#1E1A16;--mu:#6B645C;--pr:#1E1A16;--onpr:#FFFFFF;--gr:#1E7A4E;--ongr:#FFFFFF;--grs:#E7F5EE;--am:#7A4F00;--ams:#FFF1CC;--rd:#B23A4B;--rds:#FCE9EC;--bl:#2B6CA3;--bls:#E6F1FA;--pu:#503A9F;--pus:#EEEAFB;--er:#B3372B}
+@media (prefers-color-scheme:dark){:root{--bg:#181611;--sf:#25221C;--s2:#312D26;--bd:#38332B;--ln:#574D42;--tx:#F8F5EE;--mu:#B8AEA2;--pr:#F8F5EE;--onpr:#1E1A16;--gr:#6CCB98;--ongr:#14251C;--grs:#1B3226;--am:#F2C65E;--ams:#3A2E15;--rd:#F0848F;--rds:#3F1F24;--bl:#6FB7E8;--bls:#1A2A36;--pu:#B9ABEF;--pus:#2A2440;--er:#F08A80}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 17px/1.5 'Plus Jakarta Sans',-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:480px;margin:0 auto;padding:28px 20px 40px;display:flex;flex-direction:column;gap:22px;overflow-wrap:anywhere}
+h1,h2,p{margin:0}
+h1{font-size:31px;line-height:1.18;font-weight:800;letter-spacing:-.6px}
+h1:focus{outline:none}
+h2{font-size:20px;line-height:1.3;font-weight:800}
+h3{margin:0;font-size:18px;line-height:1.33;font-weight:700}
+svg{display:block;flex:none}
+.mu{color:var(--mu)} .sm{font-size:15px;line-height:1.45}
+.stack{display:flex;flex-direction:column;gap:10px} .tight{display:flex;flex-direction:column;gap:6px}
+.hero{border-radius:26px;background:var(--rds);padding:24px 22px;display:flex;flex-direction:column;gap:8px}
+.hero h1{font-size:32px} .hero p{font-size:18px} .hero .over{font-size:16px;font-weight:600}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:22px;overflow:hidden}
+.card>*+*{border-top:1px solid var(--bd)}
+.row{display:flex;align-items:center;gap:13px;padding:13px 16px;min-height:62px;color:inherit;text-decoration:none}
+.row>.txt{flex:1;min-width:0} .row b{display:block;font-weight:700;line-height:1.35} .row span.sub{display:block;font-size:15px;line-height:1.4;color:var(--mu)}
+.tile{width:40px;height:40px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex:none}
+.count{display:flex;align-items:center;gap:14px;padding:14px 16px;font-weight:700}
+.count strong{font-size:34px;line-height:1.18;font-weight:800;color:var(--gr);font-variant-numeric:tabular-nums}
+label{display:flex;flex-direction:column;gap:7px;font-size:16px;font-weight:700}
+input{width:100%;min-height:54px;border:1px solid var(--ln);border-radius:16px;background:var(--sf);color:var(--tx);padding:0 16px;font-family:inherit;font-size:17px;font-weight:500}
+button,.btn{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.btn{min-height:56px;width:100%;border-radius:18px;border:1px solid var(--pr);background:var(--pr);color:var(--onpr);font-size:17px;font-weight:800;padding:12px 16px;display:flex;align-items:center;justify-content:center;gap:9px;text-align:center;text-decoration:none}
+.btn.g{background:var(--gr);border-color:var(--gr);color:var(--ongr)}
+.btn.s{background:var(--sf);border-color:var(--tx);color:var(--tx)}
+.btn.m{min-height:48px;border-radius:15px;font-size:16px;flex:1} .btn.m.s{border-color:var(--ln);font-weight:700}
+.btn:active{opacity:.75} .btn:disabled{opacity:.55;cursor:default}
+.step{width:44px;height:44px;border-radius:22px;border:1px solid var(--ln);background:var(--sf);color:var(--tx);display:flex;align-items:center;justify-content:center;padding:0}
+.step:disabled{opacity:.4;cursor:default}
+.num{min-width:28px;text-align:center;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+.box{border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:12px;background:var(--ams)} .box.gr{background:var(--grs)}
+.err{color:var(--er);font-weight:700}
+.wish{padding:16px;display:flex;flex-direction:column;gap:12px} .wish .top{display:flex;gap:14px}
+.pic{width:64px;height:64px;border-radius:16px;background:var(--pus);color:var(--pu);display:flex;align-items:center;justify-content:center;flex:none;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:contain;background:#fff}
+.tag{display:inline-block;margin-top:6px;padding:4px 10px;border-radius:12px;background:var(--ams);color:var(--am);font-size:14px;font-weight:700}
+.mine{flex:1;display:flex;align-items:center;gap:7px;color:var(--gr);font-weight:800;font-size:16px}
+.acts{display:flex;align-items:center;gap:10px}
+footer{display:flex;flex-direction:column;gap:10px;padding-top:18px;border-top:1px solid var(--bd)}
+footer .made{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:700}
+footer nav{display:flex;gap:22px} footer a,footer button{min-height:44px;display:flex;align-items:center;font-size:15px;font-weight:700;color:var(--tx);text-decoration:underline;background:none;border:0;padding:0}
+:focus-visible{outline:3px solid var(--bl);outline-offset:2px}
+.wait{margin:80px auto;width:34px;height:34px;border-radius:50%;border:4px solid var(--bd);border-top-color:var(--gr);animation:r .9s linear infinite}
+@keyframes r{to{transform:rotate(1turn)}}
+@media (prefers-reduced-motion:reduce){.wait{animation-duration:4s}}
+</style>
+</head>
+<body>
+<main id="app"><div class="wait" role="status" aria-label="Laster"></div></main>
+<noscript><p style="max-width:480px;margin:0 auto;padding:20px">Slå på JavaScript for å se innholdet. / Turn on JavaScript to see the content.</p></noscript>
+<script>
+(function () {
+  'use strict';
+  var API = 'https://wvnvtecievgxxyghsibr.supabase.co', KEY = 'sb_publishable_0aK8_ri-MqydQfWCNhxhKA_dPFoX2yr';
+  var app = document.getElementById('app');
+
+  // ---------- Språk ----------
+  var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) { /* privat vindu */ } } };
+  var lang = store.get('lang');
+  if (lang !== 'nb' && lang !== 'en') lang = [].concat(navigator.languages || navigator.language || '').some(function (l) { return /^(nb|nn|no|da|sv)(-|$)/i.test(l); }) ? 'nb' : 'en';
+  var EN = {
+    '{a} inviterer til': '{a} is inviting you to', 'kommer så langt': 'coming so far', 'Ingen har svart ja ennå': 'No one has said yes yet', 'Kommer dere?': 'Are you coming?', 'Hva heter du?': 'What is your name?',
+    'Voksne': 'Adults', 'Barn': 'Children', 'Færre voksne': 'Fewer adults', 'Flere voksne': 'More adults', 'Færre barn': 'Fewer children', 'Flere barn': 'More children',
+    'Bare de som inviterte, ser navnet ditt.': 'Only the people who invited you see your name.', 'Adressen vises når du har svart ja.': 'The address is shown once you have said yes.',
+    'Ja, vi kommer': "Yes, we're coming", 'Vi kan ikke': "We can't make it", 'Svaret slettes 30 dager etter arrangementet.': 'Your answer is deleted 30 days after the event.',
+    'Skriv navnet ditt først.': 'Write your name first.', 'Velg hvor mange dere er.': 'Choose how many you are.',
+    'Så fint at dere kommer, {a}': 'Great that you are coming, {a}', 'Så fint at du kommer, {a}': 'Great that you are coming, {a}', '{a} har fått svaret. Dere er {b}.': '{a} has your answer. You are {b}.', '{a} har fått svaret.': '{a} has your answer.',
+    '1 voksen': '1 adult', '{n} voksne': '{n} adults', '1 barn': '1 child', '{n} barn': '{n} children', '{a} og {b}': '{a} and {b}',
+    'Svaret er sendt, {a}': 'Your answer is sent, {a}', 'Dere er {b}. Når dere er så mange, må {a} godta svaret først. Da vises det her.': 'You are {b}. With that many, {a} has to accept the answer first. It will show here.',
+    'Takk for svaret, {a}': 'Thanks for your answer, {a}', '{a} har fått vite at dere ikke kan.': "{a} knows that you can't make it.",
+    'Åpne i kart': 'Open in maps', 'Legg i kalenderen din': 'Add to your calendar', 'iPhone, Outlook og andre': 'iPhone, Outlook and others', 'Google Kalender': 'Google Calendar',
+    'Blir tiden endret, må du legge den inn på nytt. Siden her viser alltid riktig tid.': 'If the time changes, you need to add it again. This page always shows the right time.',
+    'Hele dagen': 'All day', 'kl. {a} til {b}': '{a} to {b}', 'kl. {a}': 'at {a}', '{a} har delt ønskelista': '{a} has shared the wish list',
+    'Endre svaret': 'Change answer', 'Du kan endre svaret når du åpner lenken på denne telefonen.': 'You can change the answer when you open the link on this phone.', 'Behold svaret': 'Keep the answer',
+    'Det er for sent å svare.': 'It is too late to answer.', 'Denne lenken er stengt': 'This link is closed', 'Spør den som sendte den til deg, hvis du trenger en ny.': 'Ask the person who sent it if you need a new one.',
+    'Vi viser ikke hva lenken gjaldt.': "We don't show what the link was for.", '«{a}» er avlyst': '“{a}” is cancelled', 'Har du lagt det i kalenderen din, må du slette det der selv.': 'If you added it to your calendar, you need to delete it there yourself.',
+    'Fikk ikke hentet siden': "Couldn't load the page", 'Sjekk at du er på nett, og prøv igjen.': 'Check that you are online and try again.', 'Prøv igjen': 'Try again', 'Det gikk ikke. Prøv igjen.': "That didn't work. Try again.",
+    'Mange svarer akkurat nå. Vent litt, og prøv igjen.': 'Many people are answering right now. Wait a little and try again.', 'Det er ikke plass til flere svar. Ta kontakt med {a}.': 'There is no room for more answers. Contact {a}.', 'Så mange kan ikke svare samlet.': 'That is too many for one answer.',
+    'Delt av {a}.': 'Shared by {a}.', '{n} av {m} er ledige.': '{n} of {m} are free.', 'Skal du kjøpe noe?': 'Are you buying something?', 'Da viser vi hva som er ledig. Er dette ønskelista di, bør du ikke trykke her.': "Then we show what is still free. If this is your wish list, don't press here.",
+    'Vis hva som er ledig': 'Show what is free', 'Ønsker mest': 'Most wanted', 'Jeg kjøper den': "I'm buying it", 'Til butikken': 'To the shop', 'Du kjøper denne': 'You are buying this', 'Angre': 'Undo', 'Noen andre kjøper denne': 'Someone else is buying this',
+    'Overraskelsen er trygg': 'The surprise is safe', 'Ingen ser hvem som kjøper hva. Ombestemmer du deg, trykker du «Angre» på denne telefonen.': 'No one sees who is buying what. If you change your mind, press “Undo” on this phone.',
+    'Lenken stenger {a}.': 'The link closes {a}.', 'Lista er tom ennå.': 'The list is still empty.', 'Noen andre var raskere. Lista er oppdatert.': 'Someone else was faster. The list is updated.', 'Ønsket er tatt bort fra lista.': 'The wish was removed from the list.',
+    'Et ønske du skulle kjøpe, er tatt bort': 'A wish you were buying was removed', 'Greit': 'OK', 'Laget med OurFamy': 'Made with OurFamy', 'Personvern': 'Privacy', 'Laster': 'Loading'
+  };
+  function t(s, v) { s = (lang === 'en' && EN[s]) || s; return v ? s.replace(/\{(\w+)\}/g, function (_, k) { return v[k]; }) : s; }
+
+  // ---------- Små byggeklosser ----------
+  function h(tag, attrs) {
+    var el = document.createElement(tag), i, k;
+    for (k in attrs || {}) { if (attrs[k] == null || attrs[k] === false) continue; if (k === 'on') el.addEventListener('click', attrs.on); else el.setAttribute(k, attrs[k] === true ? '' : attrs[k]); }
+    for (i = 2; i < arguments.length; i++) [].concat(arguments[i]).forEach(function (c) { if (c != null && c !== false) el.append(c); });
+    return el;
+  }
+  var ICONS = {
+    gift: 'M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7C10 7 7.500 6.500 7.500 4.700 7.500 2.300 11 2.300 12 7c1-4.700 4.500-4.700 4.500-2.300C16.500 6.500 14 7 12 7', check: 'M5 12.500l4.500 4.500L19 7.500', cal: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',
+    pin: 'M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21zM12 7a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5', lock: 'M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3', minus: 'M6 12h12', plus: 'M6 12h12M12 6v12', next: 'M9 6l6 6-6 6',
+    eyeoff: 'M4 4l16 16M9.500 5.500A9.500 9.500 0 0 1 21 12a13 13 0 0 1-2.500 3.300M6 7.500A13 13 0 0 0 3 12a9.500 9.500 0 0 0 12.500 5.500', clock: 'M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18M12 7.500V12l3 2', off: 'M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18M12 8v5M12 16v.1'
+  };
+  function svg(vb, size) { var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', vb); s.setAttribute('width', size); s.setAttribute('height', size); s.setAttribute('aria-hidden', 'true'); return s; }
+  function path(s, d, a) { var p = document.createElementNS('http://www.w3.org/2000/svg', 'path'), k; p.setAttribute('d', d); for (k in a) p.setAttribute(k, a[k]); s.append(p); return s; }
+  function icon(k, size, w) { return path(svg('0 0 24 24', size || 22), ICONS[k], { fill: 'none', stroke: 'currentColor', 'stroke-width': w || 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }); }
+  function logo() {
+    var s = svg('0 0 1024 1024', 28), y = { fill: 'none', stroke: '#F4BF3F', 'stroke-width': 64, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' };
+    path(s, 'M230 0h564a230 230 0 0 1 230 230v564a230 230 0 0 1-230 230H230A230 230 0 0 1 0 794V230A230 230 0 0 1 230 0z', { fill: '#1E1A16' });
+    path(s, 'M302 452 L302 752 Q302 806 356 806 L668 806 Q722 806 722 752 L722 452M226 512 L512 262 L798 512', y);
+    return path(s, 'M512 700 C 392 616 368 562 390 522 C 412 482 474 478 512 526 C 550 478 612 482 634 522 C 656 562 632 616 512 700 Z', { fill: '#F8F5EE' });
+  }
+  function tile(k, c) { return h('span', { class: 'tile', style: 'background:var(--' + c + 's);color:var(--' + c + ')' }, icon(k)); }
+  function row(k, c, title, sub, href, own) {
+    return h(href ? 'a' : 'div', { class: 'row', href: href, target: href && !own ? '_blank' : null, rel: href && !own ? 'noopener noreferrer' : null },
+      tile(k, c), h('span', { class: 'txt' }, h('b', {}, title), sub ? h('span', { class: 'sub' }, sub) : null), href ? icon('next', 20) : null);
+  }
+  function button(text, on, cls, ic) { return h('button', { type: 'button', class: 'btn ' + (cls || ''), on: on }, ic ? icon(ic, 20, ic === 'check' ? 3 : 2) : null, text); }
+  function heading(text) { return h('h1', { tabindex: '-1' }, text); }
+
+  // ---------- Dato og tid ----------
+  function day(key) { var p = key.split('-'); return new Date(+p[0], p[1] - 1, +p[2]); }
+  function dateText(key, short) {
+    var d = day(key), o = { day: 'numeric', month: 'long' };
+    if (!short) o.weekday = 'long';
+    if (d.getFullYear() !== new Date().getFullYear() && Math.abs(d - new Date()) > 300 * 864e5) o.year = 'numeric';
+    var s = new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'nb-NO', o).format(d);
+    return short ? s : s.charAt(0).toUpperCase() + s.slice(1);
+  }
+  function timeText(e) { return !e.start ? t('Hele dagen') : e.end ? t('kl. {a} til {b}', { a: e.start, b: e.end }) : t('kl. {a}', { a: e.start }); }
+  function people(a, k) {
+    var x = a ? (a === 1 ? t('1 voksen') : t('{n} voksne', { n: a })) : '', y = k ? (k === 1 ? t('1 barn') : t('{n} barn', { n: k })) : '';
+    return x && y ? t('{a} og {b}', { a: x, b: y }) : x || y;
+  }
+  function googleUrl(e) {
+    var d = e.date.replace(/-/g, ''), next, to, m, ds;
+    if (e.start) {
+      m = +e.start.slice(0, 2) * 60 + +e.start.slice(3) + 120;
+      next = new Date(Date.UTC(+d.slice(0, 4), d.slice(4, 6) - 1, +d.slice(6), 0, m)).toISOString().replace(/[-:]/g, '').slice(0, 13) + '00';
+      to = e.end ? d + 'T' + e.end.replace(':', '') + '00' : next;
+      ds = d + 'T' + e.start.replace(':', '') + '00/' + to;
+    } else ds = d + '/' + new Date(Date.UTC(+d.slice(0, 4), d.slice(4, 6) - 1, +d.slice(6) + 1)).toISOString().slice(0, 10).replace(/-/g, '');
+    return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(e.title) + '&dates=' + ds + '&ctz=Europe/Oslo' + (e.place ? '&location=' + encodeURIComponent(e.place) : '');
+  }
+  function mapUrl(place) { return (/iPhone|iPad|Macintosh/.test(navigator.userAgent) ? 'https://maps.apple.com/?q=' : 'https://www.google.com/maps/search/?api=1&query=') + encodeURIComponent(place); }
+
+  // ---------- Serveren ----------
+  // Nøkkelen lages i nettleseren, så svaret kan endres fra samme telefon. Vi lagrer bare en hash av den.
+  var me = store.get('ourfamy-lenke');
+  if (!/^[0-9a-f]{32}$/.test(me || '')) {
+    me = Array.prototype.map.call(crypto.getRandomValues(new Uint8Array(16)), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+    store.set('ourfamy-lenke', me);
+  }
+  function rpc(name, args) {
+    var stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 15000);
+    args.p_token = token; args.p_key = me;
+    return fetch(API + '/rest/v1/rpc/' + name, { method: 'POST', headers: { apikey: KEY, 'content-type': 'application/json' }, body: JSON.stringify(args), signal: stop.signal, cache: 'no-store' })
+      .then(function (r) { return r.json().then(function (d) { if (!r.ok) { var e = new Error('server'); e.hint = d && d.hint; throw e; } return d; }); })
+      .finally(function () { clearTimeout(timer); });
+  }
+  function problem(e, sender) {
+    var x = { slow_down: 'Mange svarer akkurat nå. Vent litt, og prøv igjen.', full: 'Det er ikke plass til flere svar. Ta kontakt med {a}.', too_many: 'Så mange kan ikke svare samlet.', past: 'Det er for sent å svare.', missing: 'Skriv navnet ditt først.', nobody: 'Velg hvor mange dere er.',
+      taken: 'Noen andre var raskere. Lista er oppdatert.', gone: 'Ønsket er tatt bort fra lista.' }[e && e.hint];
+    return t(x || 'Det gikk ikke. Prøv igjen.', { a: sender || '' });
+  }
+
+  // ---------- Sidene ----------
+  var token, view, form, editing, busy, message, reveal, round = 0;
+  function show(parts, note, focus) {
+    app.replaceChildren.apply(app, parts.filter(Boolean).concat(h('footer', {},
+      note ? h('p', { class: 'mu sm' }, note) : null,
+      h('div', { class: 'made' }, logo(), t('Laget med OurFamy')),
+      h('nav', {}, h('a', { href: '/personvern' }, t('Personvern')), h('button', { type: 'button', lang: lang === 'en' ? 'nb' : 'en', on: function () { lang = lang === 'en' ? 'nb' : 'en'; store.set('lang', lang); render(); } }, lang === 'en' ? 'Norsk' : 'English')))));
+    document.documentElement.lang = lang;
+    if (focus) { scrollTo(0, 0); var one = app.querySelector('h1'); if (one) one.focus({ preventScroll: true }); }
+  }
+  function plain(ic, title, text, note, extra) { return show([h('section', { class: 'stack', style: 'padding-top:26px' }, h('span', { class: 'mu' }, icon(ic, 40)), heading(title), h('p', { class: 'mu' }, text)), extra], note); }
+  function errorLine() { return message ? h('p', { class: 'err', role: 'alert' }, message) : null; }
+
+  function render(focus) {
+    if (!view) return;
+    var title = view.state === 'open' ? view.title : 'OurFamy';
+    document.title = title === 'OurFamy' ? title : title + ' – OurFamy';
+    if (view.state === 'offline') return plain('off', t('Fikk ikke hentet siden'), t('Sjekk at du er på nett, og prøv igjen.'), null, button(t('Prøv igjen'), load));
+    if (view.state === 'cancelled') return plain('cal', t('«{a}» er avlyst', { a: view.title }), t('Har du lagt det i kalenderen din, må du slette det der selv.'));
+    if (view.state !== 'open') return plain('lock', t('Denne lenken er stengt'), t('Spør den som sendte den til deg, hvis du trenger en ny.'), t('Vi viser ikke hva lenken gjaldt.'));
+    if (view.kind === 'wishlist') return wishlist(focus);
+    if (view.mine && !editing) return answered(focus);
+    return invitation(focus);
+  }
+  function hero(e) { return h('section', { class: 'hero' }, h('span', { style: 'color:var(--rd)' }, icon('gift', 34)), h('p', { class: 'over' }, t('{a} inviterer til', { a: e.sender })), heading(e.title), h('p', {}, dateText(e.date), h('br'), timeText(e)), e.place ? h('p', {}, e.place) : null); }
+  function count(e) { return h('div', { class: 'card' }, h('div', { class: 'count' }, e.count ? [h('strong', {}, String(e.count)), h('span', {}, t('kommer så langt'))] : t('Ingen har svart ja ennå'))); }
+
+  function stepper(label, less, more, k) {
+    var n = h('span', { class: 'num', 'aria-live': 'polite' }, String(form[k]));
+    var minus = h('button', { type: 'button', class: 'step', 'aria-label': less, on: function () { set(-1); } }, icon('minus', 20));
+    var plus = h('button', { type: 'button', class: 'step', 'aria-label': more, on: function () { set(1); } }, icon('plus', 20));
+    function set(d) { form[k] = Math.max(0, Math.min(20, form[k] + d)); n.textContent = form[k]; minus.disabled = !form[k]; plus.disabled = form[k] >= 20; }
+    set(0);
+    return h('div', { class: 'row', role: 'group', 'aria-label': label }, h('span', { class: 'txt' }, h('b', {}, label)), h('span', { style: 'display:flex;align-items:center;gap:8px' }, minus, n, plus));
+  }
+  function invitation(focus) {
+    var e = view;
+    if (!e.can_answer) return show([hero(e), count(e), h('p', { class: 'mu' }, t('Det er for sent å svare.'))], null, focus);
+    form = form || (e.mine ? { name: e.mine.name, adults: e.mine.coming ? e.mine.adults : 1, kids: e.mine.kids } : { name: '', adults: 1, kids: 0 });
+    var name = h('input', { type: 'text', maxlength: 40, autocomplete: 'given-name', autocapitalize: 'words', enterkeyhint: 'done' });
+    name.value = form.name;
+    name.addEventListener('input', function () { form.name = name.value; });
+    function send(coming) {
+      if (busy) return;
+      message = !form.name.trim() ? t('Skriv navnet ditt først.') : coming && !(form.adults + form.kids) ? t('Velg hvor mange dere er.') : null;
+      if (message) { render(); if (!form.name.trim()) app.querySelector('input').focus(); return; }
+      busy = true; render();
+      rpc('link_answer', { p_coming: coming, p_name: form.name.trim(), p_adults: coming ? form.adults : 0, p_kids: coming ? form.kids : 0 })
+        .then(function (d) { view = d; editing = false; form = null; busy = false; render(true); }, function (x) { busy = false; message = problem(x, e.sender); render(); });
+    }
+    var yes = button(t('Ja, vi kommer'), function () { send(true); }, 'g', 'check'), no = button(t('Vi kan ikke'), function () { send(false); }, 's');
+    yes.disabled = no.disabled = !!busy;
+    show([hero(e), count(e),
+      h('section', { class: 'stack', style: 'gap:14px' }, h('h2', {}, t('Kommer dere?')), h('label', {}, t('Hva heter du?'), name),
+        h('div', { class: 'card' }, stepper(t('Voksne'), t('Færre voksne'), t('Flere voksne'), 'adults'), stepper(t('Barn'), t('Færre barn'), t('Flere barn'), 'kids')),
+        h('p', { class: 'mu sm' }, t('Bare de som inviterte, ser navnet ditt.') + (e.place_later ? ' ' + t('Adressen vises når du har svart ja.') : ''))),
+      h('div', { class: 'stack' }, errorLine(), yes, no, editing ? button(t('Behold svaret'), function () { editing = false; form = null; message = null; render(true); }, 's') : null)],
+    t('Svaret slettes 30 dager etter arrangementet.'), focus);
+  }
+  function answered(focus) {
+    var e = view, m = e.mine, who = people(m.adults, m.kids), yes = m.coming && !m.waiting;
+    var top = m.waiting ? [t('Svaret er sendt, {a}', { a: m.name }), t('Dere er {b}. Når dere er så mange, må {a} godta svaret først. Da vises det her.', { a: e.sender, b: who }), 'clock']
+      : yes ? [t(m.adults + m.kids === 1 ? 'Så fint at du kommer, {a}' : 'Så fint at dere kommer, {a}', { a: m.name }), m.adults + m.kids === 1 ? t('{a} har fått svaret.', { a: e.sender }) : t('{a} har fått svaret. Dere er {b}.', { a: e.sender, b: who }), 'check']
+        : [t('Takk for svaret, {a}', { a: m.name }), t('{a} har fått vite at dere ikke kan.', { a: e.sender }), 'check'];
+    show([
+      h('section', { class: 'tight' }, h('span', { style: 'color:var(--gr)' }, icon(top[2], 40, 3)), heading(top[0]), h('p', { class: 'mu' }, top[1])),
+      h('div', { class: 'card' }, row('gift', 'rd', e.title, dateText(e.date) + ', ' + timeText(e)), e.place ? row('pin', 'gr', e.place, t('Åpne i kart'), mapUrl(e.place)) : null),
+      count(e),
+      yes && e.can_answer ? h('section', { class: 'stack' }, h('h2', {}, t('Legg i kalenderen din')),
+        h('a', { class: 'btn', href: API + '/functions/v1/invitasjon-ics?t=' + token + '&k=' + me }, icon('cal', 20), t('iPhone, Outlook og andre')),
+        h('a', { class: 'btn s', href: googleUrl(e), target: '_blank', rel: 'noopener noreferrer' }, icon('cal', 20), t('Google Kalender')),
+        h('p', { class: 'mu sm' }, t('Blir tiden endret, må du legge den inn på nytt. Siden her viser alltid riktig tid.'))) : null,
+      yes && e.wishlist ? h('div', { class: 'card' }, row('gift', 'pu', e.wishlist.title, t('{a} har delt ønskelista', { a: e.wishlist.sender }), '#' + e.wishlist.token, true)) : null,
+      e.can_answer ? h('div', { class: 'stack' }, button(t('Endre svaret'), function () { editing = true; form = null; message = null; render(true); }, 's'), h('p', { class: 'mu sm' }, t('Du kan endre svaret når du åpner lenken på denne telefonen.'))) : null
+    ], t('Svaret slettes 30 dager etter arrangementet.'), focus);
+  }
+
+  // ---------- Ønskelista ----------
+  // Det du har merket på denne telefonen, huskes her, så du får vite det hvis ønsket blir borte
+  function bought() { try { return JSON.parse(store.get('ourfamy-kjop-' + token)) || {}; } catch (e) { return {}; } }
+  function remember(x) { store.set('ourfamy-kjop-' + token, JSON.stringify(x)); }
+  function price(w) { return w.price == null ? '' : new Intl.NumberFormat(lang === 'en' ? 'en-GB' : 'nb-NO', { maximumFractionDigits: 0 }).format(w.price) + ' ' + (!w.currency || w.currency === 'NOK' ? 'kr' : w.currency); }
+  function wishlist(focus) {
+    var v = view, had = bought(), ids = v.wishes.map(function (w) { return w.id; }), free = v.wishes.filter(function (w) { return w.claim === 'open'; }).length;
+    if (v.revealed) { v.wishes.forEach(function (w) { if (w.claim === 'mine') had[w.id] = w.title; else delete had[w.id]; }); remember(had); }
+    var gone = Object.keys(had).filter(function (id) { return ids.indexOf(id) < 0; });
+    show([
+      h('section', { class: 'tight' }, h('span', { style: 'color:var(--pu)' }, icon('gift', 36)), heading(v.title), h('p', { class: 'mu' }, v.revealed ? t('{n} av {m} er ledige.', { n: free, m: v.wishes.length }) : t('Delt av {a}.', { a: v.sender }) + (v.date ? ' ' + dateText(v.date) + '.' : ''))),
+      gone.length ? h('section', { class: 'box' }, h('h2', {}, t('Et ønske du skulle kjøpe, er tatt bort')), h('p', {}, gone.map(function (id) { return had[id]; }).join(', ')), button(t('Greit'), function () { gone.forEach(function (id) { delete had[id]; }); remember(had); render(); }, 's m')) : null,
+      !v.revealed && v.wishes.length ? h('section', { class: 'box' }, h('h2', {}, t('Skal du kjøpe noe?')), h('p', { style: 'font-size:16px' }, t('Da viser vi hva som er ledig. Er dette ønskelista di, bør du ikke trykke her.')),
+        errorLine(), button(t('Vis hva som er ledig'), function () { act('link_view', { p_reveal: true }, true); })) : errorLine(),
+      v.wishes.length ? h('div', { class: 'card' }, v.wishes.map(wish)) : h('p', {}, t('Lista er tom ennå.')),
+      v.revealed ? h('section', { class: 'box gr', style: 'gap:4px' }, h('h2', { style: 'font-size:17px;color:var(--gr)' }, t('Overraskelsen er trygg')), h('p', { style: 'font-size:16px' }, t('Ingen ser hvem som kjøper hva. Ombestemmer du deg, trykker du «Angre» på denne telefonen.'))) : null
+    ], v.closes ? t('Lenken stenger {a}.', { a: dateText(v.closes, true) }) : null, focus);
+  }
+  function wish(w) {
+    var pic = h('span', { class: 'pic' }, icon('gift', 28));
+    if (/^https:\/\//.test(w.image || '')) {
+      var img = h('img', { alt: '', referrerpolicy: 'no-referrer', loading: 'lazy' });
+      img.addEventListener('error', function () { img.replaceWith(icon('gift', 28)); });
+      img.src = w.image; pic.replaceChildren(img);
+    }
+    var shop = /^https?:\/\//i.test(w.url || '') ? h('a', { class: 'btn m s', href: w.url, target: '_blank', rel: 'noopener noreferrer', 'aria-label': t('Til butikken') + ': ' + w.title }, t('Til butikken')) : null;
+    var undo = w.claim === 'mine' ? button(t('Angre'), function () { act('link_claim', { p_wish: w.id, p_take: false }); }, 's m') : null;
+    if (undo) { undo.style.flex = 'none'; undo.style.width = 'auto'; }
+    var buy = w.claim === 'open' ? button(t('Jeg kjøper den'), function () { act('link_claim', { p_wish: w.id, p_take: true }); }, 'm') : null;
+    if (buy) buy.setAttribute('aria-label', t('Jeg kjøper den') + ': ' + w.title);
+    [buy, undo].forEach(function (b) { if (b) b.disabled = !!busy; });
+    return h('article', { class: 'wish' },
+      h('div', { class: 'top' }, pic, h('div', { style: 'flex:1;min-width:0' }, h('h3', {}, w.title), h('p', { class: 'mu', style: 'font-size:16px' }, [price(w), w.store].filter(Boolean).join(', ')), w.note ? h('p', { style: 'font-size:16px' }, w.note) : null, w.top ? h('span', { class: 'tag' }, t('Ønsker mest')) : null)),
+      w.claim === 'mine' ? h('div', { class: 'acts' }, h('span', { class: 'mine' }, icon('check', 21, 3), t('Du kjøper denne')), undo) : w.claim === 'taken' ? h('p', { class: 'mu', style: 'font-size:16px;font-weight:700' }, t('Noen andre kjøper denne')) : null,
+      buy || (shop && w.claim !== 'taken') ? h('div', { class: 'acts' }, buy, shop) : null);
+  }
+  function act(name, args, focus) {
+    if (busy) return;
+    busy = true; message = null; render();
+    var mine = token;
+    rpc(name, args).then(function (d) { if (mine !== token) return; view = d; reveal = true; busy = false; render(focus); }, function (x) {
+      if (mine !== token) return;
+      busy = false; message = problem(x);
+      if (x.hint === 'taken' || x.hint === 'gone') return rpc('link_view', { p_reveal: true }).then(function (d) { view = d; }, function () {}).then(function () { render(); });
+      render();
+    });
+  }
+
+  // ---------- Start ----------
+  function load() {
+    var n = ++round;
+    if (!token) { view = { state: 'closed' }; return render(); }
+    // Har du merket noe på denne telefonen før, vises det med en gang
+    if (reveal == null) reveal = Object.keys(bought()).length > 0;
+    return rpc('link_view', { p_reveal: !!reveal }).then(function (d) { if (n === round && !busy) { view = d; render(); } }, function () { if (n === round && (!view || view.state === 'offline')) { view = { state: 'offline' }; render(); } });
+  }
+  function start() {
+    var m = /^#([0-9a-f]{32})$/.exec(location.hash);
+    token = m ? m[1] : null; view = form = message = reveal = null; editing = busy = false;
+    app.replaceChildren(h('div', { class: 'wait', role: 'status', 'aria-label': t('Laster') }));
+    load();
+  }
+  addEventListener('hashchange', start);
+  // Kommer du tilbake til siden, hentes det nyeste, men ikke mens du fyller ut
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && !busy && !message && view && !(view.kind === 'event' && view.state === 'open' && (!view.mine || editing))) load(); });
+  start();
+})();
+</script>
+</body>
+</html>
