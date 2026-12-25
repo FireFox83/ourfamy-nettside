@@ -92,6 +92,7 @@ footer nav{display:flex;gap:22px} footer nav a,footer nav button,footer .more{mi
     'Skriv navnet ditt først.': 'Write your name first.', 'Velg hvor mange dere er.': 'Choose how many you are.',
     'Så fint at dere kommer, {a}': 'Great that you are coming, {a}', 'Så fint at du kommer, {a}': 'Great that you are coming, {a}', '{a} har fått svaret. Dere er {b}.': '{a} has your answer. You are {b}.', '{a} har fått svaret.': '{a} has your answer.',
     '1 voksen': '1 adult', '{n} voksne': '{n} adults', '1 barn': '1 child', '{n} barn': '{n} children', '{a} og {b}': '{a} and {b}',
+    'Adressen vises når {a} har godtatt svaret ditt.': 'The address is shown once {a} has accepted your answer.', 'Adressen kommer her': 'The address will show here', 'Når {a} har godtatt svaret. Åpne lenken igjen senere.': 'Once {a} has accepted your answer. Open the link again later.',
     'Svaret er sendt, {a}': 'Your answer is sent, {a}', 'Dere er {b}. Når dere er så mange, må {a} godta svaret først. Da vises det her.': 'You are {b}. With that many, {a} has to accept the answer first. It will show here.',
     'Takk for svaret, {a}': 'Thanks for your answer, {a}', '{a} har fått vite at dere ikke kan.': "{a} knows that you can't make it.",
     'Åpne i kart': 'Open in maps', 'Legg i kalenderen din': 'Add to your calendar', 'iPhone, Outlook og andre': 'iPhone, Outlook and others', 'Google Kalender': 'Google Calendar',
@@ -107,6 +108,8 @@ footer nav{display:flex;gap:22px} footer nav a,footer nav button,footer .more{mi
     'Overraskelsen er trygg': 'The surprise is safe', 'Ingen ser hvem som kjøper hva. Ombestemmer du deg, trykker du «Angre» på denne telefonen.': 'No one sees who is buying what. If you change your mind, press “Undo” on this phone.',
     'Lenken stenger {a}.': 'The link closes {a}.', 'Lista er tom ennå.': 'The list is still empty.', 'Noen andre var raskere. Lista er oppdatert.': 'Someone else was faster. The list is updated.', 'Ønsket er tatt bort fra lista.': 'The wish was removed from the list.',
     'Et ønske du skulle kjøpe, er tatt bort': 'A wish you were buying was removed', 'Greit': 'OK', 'Laget med OurFamy': 'Made with OurFamy', 'Kalender, lister og beskjeder for hele familien.': 'Calendar, lists and messages for the whole family.', 'Kommer snart til iPhone og Android': 'Coming soon to iPhone and Android', 'Les om appen på ourfamy.com': 'Read about the app on ourfamy.com',
+    'Har dere OurFamy?': 'Do you have OurFamy?', 'Legg i OurFamy': 'Add to OurFamy', 'Åpner appen. Svaret ditt følger med.': 'Opens the app. Your answer comes along.', 'Bruker dere en annen kalender?': 'Do you use another calendar?',
+    'Åpnet ikke appen seg? Se at du har den nyeste versjonen, og prøv igjen.': "Didn't the app open? Check that you have the latest version and try again.",
     'Last ned fra App Store': 'Download on the App Store', 'Tilgjengelig på Google Play': 'Get it on Google Play', 'Du trenger ikke appen for å svare.': "You don't need the app to answer.", 'Du trenger ikke appen for å bruke lista.': "You don't need the app to use the list.", 'Personvern': 'Privacy', 'Laster': 'Loading'
   };
   function t(s, v) { s = (lang === 'en' && EN[s]) || s; return v ? s.replace(/\{(\w+)\}/g, function (_, k) { return v[k]; }) : s; }
@@ -189,6 +192,8 @@ footer nav{display:flex;gap:22px} footer nav a,footer nav button,footer .more{mi
   // ---------- Appen ----------
   // Sett til true når appen er godkjent i BEGGE butikkene. Til da vises «Kommer snart», så ingen havner på en feilside.
   var IN_STORES = false;
+  // «Legg i OurFamy»: settes til true når appen med skjermen InviteLink er ute hos brukerne
+  var IN_APP = false;
   function badge(file, name, url) { return h('a', { href: url, target: '_blank', rel: 'noopener noreferrer' }, h('img', { src: '/merker/' + file + (lang === 'en' ? '-en' : '-no') + '.svg', alt: name })); }
   function aboutApp() {
     return h('section', { class: 'app' },
@@ -253,9 +258,15 @@ footer nav{display:flex;gap:22px} footer nav a,footer nav button,footer .more{mi
     show([hero(e), count(e),
       h('section', { class: 'stack', style: 'gap:14px' }, h('h2', {}, t('Kommer dere?')), h('label', {}, t('Hva heter du?'), name),
         h('div', { class: 'card' }, stepper(t('Voksne'), t('Færre voksne'), t('Flere voksne'), 'adults'), stepper(t('Barn'), t('Færre barn'), t('Flere barn'), 'kids')),
-        h('p', { class: 'mu sm' }, t('Bare de som inviterte, ser navnet ditt.') + (e.place_later ? ' ' + t('Adressen vises når du har svart ja.') : ''))),
+        h('p', { class: 'mu sm' }, t('Bare de som inviterte, ser navnet ditt.') + (e.place_later ? ' ' + ('place_waits' in e ? t('Adressen vises når {a} har godtatt svaret ditt.', { a: e.sender }) : t('Adressen vises når du har svart ja.')) : ''))),
       h('div', { class: 'stack' }, errorLine(), yes, no, editing ? button(t('Behold svaret'), function () { editing = false; form = null; message = null; render(true); }, 's') : null)],
     t('Svaret slettes 30 dager etter arrangementet.'), focus);
+  }
+  // Åpner appen med det samme svaret. Står siden fortsatt framme etterpå, åpnet den seg ikke.
+  function toApp() {
+    var hint = h('p', { class: 'mu sm', role: 'status' }, t('Åpner appen. Svaret ditt følger med.'));
+    return h('section', { class: 'stack' }, h('h2', {}, t('Har dere OurFamy?')),
+      h('a', { class: 'btn', href: 'minfam://invitasjon?t=' + token + '&k=' + me, on: function () { setTimeout(function () { if (!document.hidden) hint.textContent = t('Åpnet ikke appen seg? Se at du har den nyeste versjonen, og prøv igjen.'); }, 2500); } }, icon('cal', 20), t('Legg i OurFamy')), hint);
   }
   function answered(focus) {
     var e = view, m = e.mine, who = people(m.adults, m.kids), yes = m.coming && !m.waiting;
@@ -264,10 +275,11 @@ footer nav{display:flex;gap:22px} footer nav a,footer nav button,footer .more{mi
         : [t('Takk for svaret, {a}', { a: m.name }), t('{a} har fått vite at dere ikke kan.', { a: e.sender }), 'check'];
     show([
       h('section', { class: 'tight' }, h('span', { style: 'color:var(--gr)' }, icon(top[2], 40, 3)), heading(top[0]), h('p', { class: 'mu' }, top[1])),
-      h('div', { class: 'card' }, row('gift', 'rd', e.title, dateText(e.date) + ', ' + timeText(e)), e.place ? row('pin', 'gr', e.place, t('Åpne i kart'), mapUrl(e.place)) : null),
+      h('div', { class: 'card' }, row('gift', 'rd', e.title, dateText(e.date) + ', ' + timeText(e)), e.place ? row('pin', 'gr', e.place, t('Åpne i kart'), mapUrl(e.place)) : e.place_waits ? row('pin', 'gr', t('Adressen kommer her'), t('Når {a} har godtatt svaret. Åpne lenken igjen senere.', { a: e.sender })) : null),
       count(e),
-      yes && e.can_answer ? h('section', { class: 'stack' }, h('h2', {}, t('Legg i kalenderen din')),
-        h('a', { class: 'btn', href: API + '/functions/v1/invitasjon-ics?t=' + token + '&k=' + me }, icon('cal', 20), t('iPhone, Outlook og andre')),
+      yes && e.can_answer && IN_APP ? toApp() : null,
+      yes && e.can_answer ? h('section', { class: 'stack' }, h('h2', {}, IN_APP ? t('Bruker dere en annen kalender?') : t('Legg i kalenderen din')),
+        h('a', { class: IN_APP ? 'btn s' : 'btn', href: API + '/functions/v1/invitasjon-ics?t=' + token + '&k=' + me }, icon('cal', 20), t('iPhone, Outlook og andre')),
         h('a', { class: 'btn s', href: googleUrl(e), target: '_blank', rel: 'noopener noreferrer' }, icon('cal', 20), t('Google Kalender')),
         h('p', { class: 'mu sm' }, t('Blir tiden endret, må du legge den inn på nytt. Siden her viser alltid riktig tid.'))) : null,
       yes && e.wishlist ? h('div', { class: 'card' }, row('gift', 'pu', e.wishlist.title, t('{a} har delt ønskelista', { a: e.wishlist.sender }), '#' + e.wishlist.token, true)) : null,
