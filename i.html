@@ -193,7 +193,7 @@ footer nav{display:flex;gap:22px} footer nav a,footer nav button,footer .more{mi
   // Sett til true når appen er godkjent i BEGGE butikkene. Til da vises «Kommer snart», så ingen havner på en feilside.
   var IN_STORES = false;
   // «Legg i OurFamy»: settes til true når appen med skjermen InviteLink er ute hos brukerne
-  var IN_APP = false;
+  var IN_APP = true;
   function badge(file, name, url) { return h('a', { href: url, target: '_blank', rel: 'noopener noreferrer' }, h('img', { src: '/merker/' + file + (lang === 'en' ? '-en' : '-no') + '.svg', alt: name })); }
   function aboutApp() {
     return h('section', { class: 'app' },
